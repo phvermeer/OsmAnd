@@ -5,7 +5,7 @@ import net.osmand.aidlapi.gpx.AGpxBitmap;
 import net.osmand.aidlapi.navigation.ADirectionInfo;
 import net.osmand.aidlapi.navigation.OnVoiceNavigationParams;
 import net.osmand.aidlapi.logcat.OnLogcatMessageParams;
-import net.osmand.aidlapi.tiles.AMapTileBitmap;
+import net.osmand.aidlapi.map.AMapBitmap;
 
 interface IOsmAndAidlCallback {
 
@@ -67,7 +67,7 @@ interface IOsmAndAidlCallback {
     /**
      *  Callback for {@link IOsmAndAidlInterface} getMapTile() method.
      *
-     *  @return bitmap - image of map tile
+     *  @return bitmap - image of map
      */
-    void onMapTileCreated(in AMapTileBitmap bitmap);
+    void onMapBitmapCreated(in AMapBitmap bitmap);
 }

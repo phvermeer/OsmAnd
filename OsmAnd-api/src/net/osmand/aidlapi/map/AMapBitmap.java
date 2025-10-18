@@ -1,4 +1,4 @@
-package net.osmand.aidlapi.tiles;
+package net.osmand.aidlapi.map;
 
 import android.graphics.Bitmap;
 import android.os.Bundle;
@@ -8,15 +8,15 @@ import androidx.annotation.NonNull;
 
 import net.osmand.aidlapi.AidlParams;
 
-public class AMapTileBitmap extends AidlParams {
+public class AMapBitmap extends AidlParams {
 
 	private Bitmap bitmap;
 
-	public AMapTileBitmap(@NonNull Bitmap bitmap) {
+	public AMapBitmap(@NonNull Bitmap bitmap) {
 		this.bitmap = bitmap;
 	}
 
-	public AMapTileBitmap(Parcel in) {
+	public AMapBitmap(Parcel in) {
 		readFromParcel(in);
 	}
 
@@ -24,15 +24,15 @@ public class AMapTileBitmap extends AidlParams {
 		return bitmap;
 	}
 
-	public static final Creator<AMapTileBitmap> CREATOR = new Creator<AMapTileBitmap>() {
+	public static final Creator<AMapBitmap> CREATOR = new Creator<AMapBitmap>() {
 		@Override
-		public AMapTileBitmap createFromParcel(Parcel in) {
-			return new AMapTileBitmap(in);
+		public AMapBitmap createFromParcel(Parcel in) {
+			return new AMapBitmap(in);
 		}
 
 		@Override
-		public AMapTileBitmap[] newArray(int size) {
-			return new AMapTileBitmap[size];
+		public AMapBitmap[] newArray(int size) {
+			return new AMapBitmap[size];
 		}
 	};
 

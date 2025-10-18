@@ -24,7 +24,7 @@ import net.osmand.PlatformUtil;
 import net.osmand.aidl.OsmandAidlApi.GpxBitmapCreatedCallback;
 import net.osmand.aidl.OsmandAidlApi.OsmandAppInitCallback;
 import net.osmand.aidl.OsmandAidlApi.SearchCompleteCallback;
-import net.osmand.aidl.OsmandAidlApi.MapTileCreatedCallback;
+import net.osmand.aidl.OsmandAidlApi.MapBitmapCreatedCallback;
 import net.osmand.aidl.calculateroute.CalculateRouteParams;
 import net.osmand.aidl.contextmenu.ContextMenuButtonsParams;
 import net.osmand.aidl.contextmenu.RemoveContextMenuButtonsParams;
@@ -95,9 +95,9 @@ import net.osmand.aidl.quickaction.QuickActionInfoParams;
 import net.osmand.aidl.quickaction.QuickActionParams;
 import net.osmand.aidl.search.SearchParams;
 import net.osmand.aidl.search.SearchResult;
-import net.osmand.aidl.tiles.AMapTileBitmap;
+import net.osmand.aidl.map.AMapBitmap;
+import net.osmand.aidl.map.MapBitmapParams;
 import net.osmand.aidl.tiles.ASqliteDbFile;
-import net.osmand.aidl.tiles.MapTileParams;
 import net.osmand.data.LatLon;
 import net.osmand.plus.OsmandApplication;
 import net.osmand.plus.settings.backend.OsmAndAppCustomization;
@@ -1338,14 +1338,14 @@ public class OsmandAidlService extends Service implements AidlCallbackListener {
 		}
 
 		@Override
-		public boolean getMapTile(MapTileParams params, IOsmAndAidlCallback callback) {
+		public boolean getMapBitmap(MapBitmapParams params, IOsmAndAidlCallback callback) {
 			try {
-				OsmandAidlApi api = getApi("getMapTile");
-				return params != null && api != null && api.getMapTile(params.getX(), params.getY(), params.getZ(), params.getWidthPixels(), params.getHeightPixels(), new MapTileCreatedCallback() {
+				OsmandAidlApi api = getApi("getMapBitmap");
+				return params != null && api != null && api.getMapBitmap(params.getLatitude(), params.getLongitude(), params.getZoomLevel(), params.getDensity(), params.getWidthPixels(), params.getHeightPixels(), new MapBitmapCreatedCallback() {
 					@Override
-					public void onMapTileCreatedComplete(Bitmap bitmap) {
+					public void onMapBitmapCreatedComplete(Bitmap bitmap) {
 						try {
-							callback.onMapTileCreated(new AMapTileBitmap(bitmap));
+							callback.onMapBitmapCreated(new AMapBitmap(bitmap));
 						} catch (RemoteException e) {
 							handleException(e);
 						}

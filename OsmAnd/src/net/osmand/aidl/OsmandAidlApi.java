@@ -50,6 +50,7 @@ import net.osmand.IProgress;
 import net.osmand.IndexConstants;
 import net.osmand.Location;
 import net.osmand.PlatformUtil;
+import net.osmand.plus.resources.ResourceManager;
 import net.osmand.plus.shared.SharedUtil;
 import net.osmand.aidl.gpx.AGpxFile;
 import net.osmand.aidl.gpx.AGpxFileDetails;
@@ -58,6 +59,7 @@ import net.osmand.aidl.navigation.ADirectionInfo;
 import net.osmand.aidl.navigation.OnVoiceNavigationParams;
 import net.osmand.aidl.quickaction.QuickActionInfoParams;
 import net.osmand.aidl.tiles.ASqliteDbFile;
+import net.osmand.aidl.map.MapDrawer;
 import net.osmand.aidlapi.customization.AProfile;
 import net.osmand.aidlapi.customization.PreferenceParams;
 import net.osmand.aidlapi.exit.ExitAppParams;
@@ -171,6 +173,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class OsmandAidlApi {
 
@@ -2315,6 +2319,40 @@ public class OsmandAidlApi {
 		gpxAsyncLoaderTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
 	}
 
+	boolean getMapBitmap(double latitude, double longitude, int zoomLevel, float density, int widthPixels,
+						 int heightPixels, MapBitmapCreatedCallback callback) {
+		if (callback == null) {
+			return false;
+		}
+		MapBitmapDrawerListener listener = new MapBitmapDrawerListener() {
+			@Override
+			public void onBitmapDrawn(@NonNull Bitmap bitmap) {
+				callback.onMapBitmapCreatedComplete(bitmap);
+			}
+		};
+
+		var location = new LatLon(latitude, longitude);
+
+		if (app.isApplicationInitializing()) {
+			app.getAppInitializer().addListener(new AppInitializeListener() {
+				@Override
+				public void onFinish(@NonNull AppInitializer init) {
+					createMapBitmap(location, zoomLevel, density, widthPixels, heightPixels, listener);
+				}
+			});
+		} else {
+			createMapBitmap(location, zoomLevel, density, widthPixels, heightPixels, listener);
+		}
+		return true;
+	}
+
+	private void createMapBitmap(LatLon location, int zoomLevel, float density, int widthPixels, int heightPixels, MapBitmapDrawerListener listener){
+		MapDrawParams params = new MapDrawParams(density, widthPixels, heightPixels);
+		MapDrawer mapDrawer = new MapDrawer(app, params, location, zoomLevel);
+		mapDrawer.addListener(listener);
+		mapDrawer.initAndDraw();
+	}
+
 	private final Map<String, FileCopyInfo> copyFilesCache = new ConcurrentHashMap<>();
 
 	public boolean importProfile(Uri profileUri, String latestChanges, int version) {
@@ -2741,20 +2779,15 @@ public class OsmandAidlApi {
 		void onGpxBitmapCreatedComplete(Bitmap bitmap);
 	}
 
+	public interface MapBitmapCreatedCallback {
+		void onMapBitmapCreatedComplete(Bitmap bitmap);
+	}
+
 	public interface OsmandAppInitCallback {
 		void onAppInitialized();
 	}
 
 	public interface AMapPointUpdateListener {
 		void onAMapPointUpdated(AidlMapPointWrapper point, String layerId);
-	}
-
-	boolean getMapTile(int x, int y, int z, int widthPixels,
-					   int heightPixels, MapTileCreatedCallback callback) {
-		return false;
-	}
-
-	public interface MapTileCreatedCallback {
-		void onMapTileCreatedComplete(Bitmap bitmap);
 	}
 }

@@ -1,4 +1,4 @@
-package net.osmand.aidl.tiles;
+package net.osmand.aidl.map;
 
 import android.graphics.Bitmap;
 import android.os.Parcel;
@@ -6,15 +6,15 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 
-public class AMapTileBitmap implements Parcelable {
+public class AMapBitmap implements Parcelable {
 
 	private Bitmap bitmap;
 
-	public AMapTileBitmap(@NonNull Bitmap bitmap) {
+	public AMapBitmap(@NonNull Bitmap bitmap) {
 		this.bitmap = bitmap;
 	}
 
-	public AMapTileBitmap(Parcel in) {
+	public AMapBitmap(Parcel in) {
 		readFromParcel(in);
 	}
 
@@ -22,14 +22,14 @@ public class AMapTileBitmap implements Parcelable {
 		return bitmap;
 	}
 
-	public static final Creator<AMapTileBitmap> CREATOR = new
-			Creator<AMapTileBitmap>() {
-				public AMapTileBitmap createFromParcel(Parcel in) {
-					return new AMapTileBitmap(in);
+	public static final Creator<AMapBitmap> CREATOR = new
+			Creator<AMapBitmap>() {
+				public AMapBitmap createFromParcel(Parcel in) {
+					return new AMapBitmap(in);
 				}
 
-				public AMapTileBitmap[] newArray(int size) {
-					return new AMapTileBitmap[size];
+				public AMapBitmap[] newArray(int size) {
+					return new AMapBitmap[size];
 				}
 			};
 

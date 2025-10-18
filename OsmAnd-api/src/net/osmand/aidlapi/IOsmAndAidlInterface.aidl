@@ -121,7 +121,7 @@ import net.osmand.aidlapi.exit.ExitAppParams;
 
 import net.osmand.aidlapi.logcat.ALogcatListenerParams;
 
-import net.osmand.aidlapi.tiles.MapTileParams;
+import net.osmand.aidlapi.map.MapBitmapParams;
 
 // NOTE: Add new methods at the end of file!!!
 
@@ -942,7 +942,7 @@ interface IOsmAndAidlInterface {
     boolean setZoomLimits(in ZoomLimitsParams params);
 
     /**
-     * Requests bitmap of map tile from x, y indexes and zoomlevel.
+     * Requests bitmap of map from x, y indexes and zoomlevel.
      * You can set bitmap size, density and GPX lines color, but you need
      * to manually download appropriate map in OsmAnd or background will be empty.
      * Bitmap will be returned through callback {@link IOsmAndAidlCallback#onGpxBitmapCreated(AGpxBitmap)}
@@ -954,5 +954,5 @@ interface IOsmAndAidlInterface {
      * @param heightPixels (int) - height of bitmap
      * @param callback (IOsmAndAidlCallback) - instance of callback from OsmAnd.
      */
-    boolean getMapTile(in MapTileParams params, IOsmAndAidlCallback callback);
+    boolean getMapBitmap(in MapBitmapParams params, IOsmAndAidlCallback callback);
 }

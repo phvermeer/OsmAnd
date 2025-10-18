@@ -46,9 +46,9 @@ public class AsyncLoadingThread extends Thread {
 					} else if (req instanceof MapLoadRequest) {
 						MapLoadRequest request = (MapLoadRequest) req;
 						if (!mapLoaded || request.forceLoadMap) {
-							resourceManger.getRenderer().loadMap(request.tileBox, resourceManger.getMapTileDownloader());
-							mapLoaded = !resourceManger.getRenderer().wasInterrupted();
-
+							var renderer = resourceManger.getRenderer();
+							renderer.loadMap(request.tileBox, resourceManger.getMapTileDownloader());
+							mapLoaded = !renderer.wasInterrupted();
 							if (request.listener != null) {
 								request.listener.onMapLoaded(!mapLoaded);
 							}

@@ -4,7 +4,7 @@ import net.osmand.aidl.search.SearchResult;
 import net.osmand.aidl.gpx.AGpxBitmap;
 import net.osmand.aidl.navigation.ADirectionInfo;
 import net.osmand.aidl.navigation.OnVoiceNavigationParams;
-import net.osmand.aidl.tiles.AMapTileBitmap;
+import net.osmand.aidl.map.AMapBitmap;
 
 interface IOsmAndAidlCallback {
 
@@ -54,10 +54,9 @@ interface IOsmAndAidlCallback {
     void onVoiceRouterNotify(in OnVoiceNavigationParams params);
 
     /**
-     *  Callback for {@link IOsmAndAidlInterface} getMapTile() method.
+     *  Callback for {@link IOsmAndAidlInterface} getMapBitmap() method.
      *
-     *  @return bitmap - image of tile
+     *  @return bitmap - image of map
      */
-    void onMapTileCreated(in AMapTileBitmap bitmap);
-
+    void onMapBitmapCreated(in AMapBitmap bitmap);
 }

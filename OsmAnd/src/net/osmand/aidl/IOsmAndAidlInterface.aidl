@@ -98,7 +98,7 @@ import net.osmand.aidl.quickaction.QuickActionParams;
 import net.osmand.aidl.quickaction.QuickActionInfoParams;
 import net.osmand.aidl.lock.SetLockStateParams;
 
-import net.osmand.aidl.tiles.MapTileParams;
+import net.osmand.aidl.map.MapBitmapParams;
 
 // NOTE: Add new methods at the end of file!!!
 
@@ -870,13 +870,15 @@ interface IOsmAndAidlInterface {
      * to manually download appropriate map in OsmAnd or tile will be empty.
      * Bitmap will be returned through callback {@link IOsmAndAidlCallback#onTileBitmapCreated(ATileBitmap)}
      *
-     * @param x (int) - east-west index
-     * @param y (int) - north-south index
-     * @param z (int) - zoom level
+     * @param latitude (double) - north-south center position
+     * @param longitude (double) - east-west center position
+     * @param zoomLevel (int) - zoom level
      * @param density (float) - image density. Recommended to use default metrics for device's display.
      * @param widthPixels (int) - width of bitmap
      * @param heightPixels (int) - height of bitmap
      * @param callback (IOsmAndAidlCallback) - instance of callback from OsmAnd.
      */
-    boolean getMapTile(in MapTileParams params, IOsmAndAidlCallback callback);
+
+    // double latitude, double longitude, int zoomLevel, float density, int widthPixels, int heightPixels 
+    boolean getMapBitmap(in MapBitmapParams params, IOsmAndAidlCallback callback);
 }
