@@ -2,6 +2,7 @@ package net.osmand.aidl.map;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.annotation.Nullable;
 
 import net.osmand.data.LatLon;
 
@@ -13,14 +14,16 @@ public class MapBitmapParams implements Parcelable {
 	private float density;
 	private int widthPixels;
 	private int heightPixels;
+	private String renderer;
 
-	public MapBitmapParams(double latitude, double longitude, int zoomLevel, float density, int widthPixels, int heightPixels) {
+	public MapBitmapParams(double latitude, double longitude, int zoomLevel, float density, int widthPixels, int heightPixels, String renderer) {
 		this.latitude = latitude;
 		this.longitude = longitude;
 		this.zoomLevel = zoomLevel;
 		this.density = density;
 		this.widthPixels = widthPixels;
 		this.heightPixels = heightPixels;
+		this.renderer = renderer;
 	}
 
 	public MapBitmapParams(Parcel in) {
@@ -56,6 +59,8 @@ public class MapBitmapParams implements Parcelable {
 		return heightPixels;
 	}
 
+	public String getRenderer() { return renderer; }
+
 	public void writeToParcel(Parcel out, int flags) {
 		out.writeDouble(latitude);
 		out.writeDouble(longitude);
@@ -63,6 +68,7 @@ public class MapBitmapParams implements Parcelable {
 		out.writeInt(zoomLevel);
 		out.writeInt(widthPixels);
 		out.writeInt(heightPixels);
+		out.writeString(renderer);
 	}
 
 	private void readFromParcel(Parcel in) {
@@ -72,6 +78,7 @@ public class MapBitmapParams implements Parcelable {
 		density = in.readFloat();
 		widthPixels = in.readInt();
 		heightPixels = in.readInt();
+		renderer = in.readString();
 	}
 
 	public int describeContents() {

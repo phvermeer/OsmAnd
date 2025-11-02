@@ -11,6 +11,7 @@ import net.osmand.plus.render.MapRenderRepositories;
 import net.osmand.plus.resources.ResourceManager;
 import net.osmand.plus.settings.enums.ThemeUsageContext;
 import net.osmand.plus.views.layers.base.OsmandMapLayer.DrawSettings;
+import net.osmand.render.RenderingRulesStorage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,6 +69,10 @@ public abstract class MapBitmapDrawer {
 	}
 
 	public void initAndDraw() {
+		initAndDraw(null);
+	}
+
+	public void initAndDraw(@Nullable RenderingRulesStorage storage) {
 		notifyDrawing();
 		createTileBox();
 
@@ -81,7 +86,7 @@ public abstract class MapBitmapDrawer {
 					mapBitmap = renderer.getBitmap();
 					notifyDrawn(mapBitmap != null);
 				}
-			}), true);
+			}), true, storage);
 		}
 	}
 

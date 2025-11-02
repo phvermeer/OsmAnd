@@ -47,7 +47,7 @@ public class AsyncLoadingThread extends Thread {
 						MapLoadRequest request = (MapLoadRequest) req;
 						if (!mapLoaded || request.forceLoadMap) {
 							var renderer = resourceManger.getRenderer();
-							renderer.loadMap(request.tileBox, resourceManger.getMapTileDownloader());
+							renderer.loadMap(request.tileBox, resourceManger.getMapTileDownloader(), request.storage);
 							mapLoaded = !renderer.wasInterrupted();
 							if (request.listener != null) {
 								request.listener.onMapLoaded(!mapLoaded);
@@ -120,17 +120,21 @@ public class AsyncLoadingThread extends Thread {
 	protected static class MapLoadRequest {
 
 		public final RotatedTileBox tileBox;
+		@Nullable public final RenderingRulesStorage storage;
 		public final OnMapLoadedListener listener;
 		public final boolean forceLoadMap;
 
 		public MapLoadRequest(@NonNull RotatedTileBox tileBox) {
-			this(tileBox, null, false);
+			this(tileBox, null, false, null);
 		}
-
 		public MapLoadRequest(@NonNull RotatedTileBox tileBox, @Nullable OnMapLoadedListener listener, boolean forceLoadMap) {
+			this(tileBox, listener, forceLoadMap, null);
+		}
+		public MapLoadRequest(@NonNull RotatedTileBox tileBox, @Nullable OnMapLoadedListener listener, boolean forceLoadMap, @Nullable RenderingRulesStorage storage) {
 			this.tileBox = tileBox;
 			this.listener = listener;
 			this.forceLoadMap = forceLoadMap;
+			this.storage = storage;
 		}
 	}
 }

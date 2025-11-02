@@ -54,6 +54,7 @@ import net.osmand.plus.utils.FileUtils;
 import net.osmand.plus.views.layers.MapTileLayer;
 import net.osmand.plus.views.layers.base.OsmandMapLayer.DrawSettings;
 import net.osmand.plus.wikipedia.WikipediaPlugin;
+import net.osmand.render.RenderingRulesStorage;
 import net.osmand.router.TransportStopsRouteReader;
 import net.osmand.search.AmenitySearcher;
 import net.osmand.search.core.AmenityIndexRepository;
@@ -848,13 +849,17 @@ public class ResourceManager {
 	}
 
 	public void updateRendererMap(@NonNull RotatedTileBox tileBox) {
-		updateRendererMap(tileBox, null, false);
+		updateRendererMap(tileBox, null, false, null);
+	}
+	public void updateRendererMap(@NonNull RotatedTileBox tileBox,
+								  @Nullable OnMapLoadedListener listener, boolean forceLoadMap) {
+		updateRendererMap(tileBox, listener, forceLoadMap, null);
 	}
 
 	public void updateRendererMap(@NonNull RotatedTileBox tileBox,
-			@Nullable OnMapLoadedListener listener, boolean forceLoadMap) {
+								  @Nullable OnMapLoadedListener listener, boolean forceLoadMap, @Nullable RenderingRulesStorage storage) {
 		renderer.interruptLoadingMap();
-		asyncLoadingThread.requestToLoadMap(new MapLoadRequest(tileBox, listener, forceLoadMap));
+		asyncLoadingThread.requestToLoadMap(new MapLoadRequest(tileBox, listener, forceLoadMap, storage));
 	}
 
 	public void interruptRendering() {

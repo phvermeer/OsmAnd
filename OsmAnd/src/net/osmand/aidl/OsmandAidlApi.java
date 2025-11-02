@@ -141,6 +141,7 @@ import net.osmand.plus.views.mapwidgets.widgets.MapWidget;
 import net.osmand.plus.views.mapwidgets.widgets.TextInfoWidget;
 import net.osmand.plus.widgets.ctxmenu.ContextMenuAdapter;
 import net.osmand.plus.widgets.ctxmenu.data.ContextMenuItem;
+import net.osmand.render.RenderingRulesStorage;
 import net.osmand.router.TurnType;
 import net.osmand.shared.gpx.GpxDataItem;
 import net.osmand.shared.gpx.GpxFile;
@@ -2320,7 +2321,7 @@ public class OsmandAidlApi {
 	}
 
 	boolean getMapBitmap(double latitude, double longitude, int zoomLevel, float density, int widthPixels,
-						 int heightPixels, MapBitmapCreatedCallback callback) {
+						 int heightPixels, String renderer, MapBitmapCreatedCallback callback) {
 		if (callback == null) {
 			return false;
 		}
@@ -2337,20 +2338,22 @@ public class OsmandAidlApi {
 			app.getAppInitializer().addListener(new AppInitializeListener() {
 				@Override
 				public void onFinish(@NonNull AppInitializer init) {
-					createMapBitmap(location, zoomLevel, density, widthPixels, heightPixels, listener);
+					RenderingRulesStorage storage = app.getRendererRegistry().getRenderer(renderer);
+					createMapBitmap(location, zoomLevel, density, widthPixels, heightPixels, storage, listener);
 				}
 			});
 		} else {
-			createMapBitmap(location, zoomLevel, density, widthPixels, heightPixels, listener);
+			RenderingRulesStorage storage = app.getRendererRegistry().getRenderer(renderer);
+			createMapBitmap(location, zoomLevel, density, widthPixels, heightPixels, storage, listener);
 		}
 		return true;
 	}
 
-	private void createMapBitmap(LatLon location, int zoomLevel, float density, int widthPixels, int heightPixels, MapBitmapDrawerListener listener){
+	private void createMapBitmap(LatLon location, int zoomLevel, float density, int widthPixels, int heightPixels, @Nullable RenderingRulesStorage storage, MapBitmapDrawerListener listener){
 		MapDrawParams params = new MapDrawParams(density, widthPixels, heightPixels);
 		MapDrawer mapDrawer = new MapDrawer(app, params, location, zoomLevel);
 		mapDrawer.addListener(listener);
-		mapDrawer.initAndDraw();
+		mapDrawer.initAndDraw(storage);
 	}
 
 	private final Map<String, FileCopyInfo> copyFilesCache = new ConcurrentHashMap<>();
@@ -2376,6 +2379,9 @@ public class OsmandAidlApi {
 			bundle.putBoolean(SILENT_IMPORT_KEY, silent);
 			bundle.putString(SettingsHelper.SETTINGS_LATEST_CHANGES_KEY, latestChanges);
 			bundle.putInt(SettingsHelper.SETTINGS_VERSION_KEY, version);
+
+
+
 
 			MapActivity.launchMapActivityMoveToTop(app, null, profileUri, bundle);
 			return true;

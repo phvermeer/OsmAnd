@@ -1557,7 +1557,7 @@ public class OsmandAidlServiceV2 extends Service implements AidlCallbackListener
 		public boolean getMapBitmap(MapBitmapParams params, IOsmAndAidlCallback callback) {
 			try {
 				OsmandAidlApi api = getApi("getMapBitmap");
-				return params != null && api != null && api.getMapBitmap(params.getLatitude(), params.getLongitude(), params.getZoomLevel(), params.getDensity(), params.getWidthPixels(), params.getHeightPixels(), new MapBitmapCreatedCallback() {
+				return params != null && api != null && api.getMapBitmap(params.getLatitude(), params.getLongitude(), params.getZoomLevel(), params.getDensity(), params.getWidthPixels(), params.getHeightPixels(), params.getRenderer(), new MapBitmapCreatedCallback() {
 					@Override
 					public void onMapBitmapCreatedComplete(Bitmap bitmap) {
 						try {

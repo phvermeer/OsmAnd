@@ -947,11 +947,13 @@ interface IOsmAndAidlInterface {
      * to manually download appropriate map in OsmAnd or background will be empty.
      * Bitmap will be returned through callback {@link IOsmAndAidlCallback#onGpxBitmapCreated(AGpxBitmap)}
      *
-     * @param x (int) - West-East index
-     * @param y (int) - North-South index
-     * @param z (int) - zoomlevel
+     * @param latitude (double) - West-East index
+     * @param longitude (double) - North-South index
+     * @param zoomLevel (int) - zoomlevel
+     * @param density (float) - level of
      * @param widthPixels (int) - width of bitmap
      * @param heightPixels (int) - height of bitmap
+     * @param renderer (String) - name of the renderer containing the rendering rules
      * @param callback (IOsmAndAidlCallback) - instance of callback from OsmAnd.
      */
     boolean getMapBitmap(in MapBitmapParams params, IOsmAndAidlCallback callback);

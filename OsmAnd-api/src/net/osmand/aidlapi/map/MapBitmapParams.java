@@ -14,14 +14,16 @@ public class MapBitmapParams extends AidlParams {
     private float density;
     private int widthPixels;
     private int heightPixels;
+    private String renderer;
 
-    public MapBitmapParams(double latitude, double longitude , int zoomLevel, float density, int widthPixels, int heightPixels) {
+    public MapBitmapParams(double latitude, double longitude , int zoomLevel, float density, int widthPixels, int heightPixels, String renderer) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.zoomLevel = zoomLevel;
         this.density = density;
         this.widthPixels = widthPixels;
         this.heightPixels = heightPixels;
+        this.renderer = renderer;
     }
 
     public MapBitmapParams(Parcel in) {
@@ -56,6 +58,9 @@ public class MapBitmapParams extends AidlParams {
     public int getHeightPixels() {
         return heightPixels;
     }
+    public String getRenderer() {
+        return renderer;
+    }
 
     @Override
     public void writeToBundle(Bundle bundle) {
@@ -65,6 +70,7 @@ public class MapBitmapParams extends AidlParams {
         bundle.putFloat("density", density);
         bundle.putInt("widthPixels", widthPixels);
         bundle.putInt("heightPixels", heightPixels);
+        bundle.putString("renderer", renderer);
     }
 
     @Override
@@ -77,5 +83,6 @@ public class MapBitmapParams extends AidlParams {
         density = bundle.getFloat("density");
         widthPixels = bundle.getInt("widthPixels");
         heightPixels = bundle.getInt("heightPixels");
+        renderer = bundle.getString("renderer");
     }
 }
