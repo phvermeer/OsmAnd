@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 
 import net.osmand.PlatformUtil;
 import net.osmand.data.RotatedTileBox;
+import net.osmand.render.RenderingRulesStorage;
 
 import org.apache.commons.logging.Log;
 
